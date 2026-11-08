@@ -1,0 +1,8 @@
+#pragma once
+struct Game {
+	
+}
+
+bool GameInit(Game* game);
+void GameLoop(Game* game);
+bool GameShutdown(Game* game);

@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\window.obj",
+            "outputs": [
+                "x64\\Debug\\window.h.obj.dt.module.json",
+                "x64\\Debug\\window.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
