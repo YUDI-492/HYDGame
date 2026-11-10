@@ -139,14 +139,20 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\Game.cpp" />
+    <ClCompile Include="src\Input\Input.cpp" />
     <ClCompile Include="src\Main.cpp" />
     <ClCompile Include="src\Window\windows.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\Window\window.h" />
+    <ClInclude Include="src\Window\window.hyd" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="src\Datastruct\Array.hyd" />
     <None Include="src\Game.hyd" />
+    <None Include="src\HYD-formmat\example.hyd" />
+    <None Include="src\HYD-formmat\example.hydbin" />
+    <None Include="src\Input\Input.hyd" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

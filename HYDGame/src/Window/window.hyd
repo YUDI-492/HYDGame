@@ -1,0 +1,54 @@
+#pragma once
+#include<Windows.h>
+#include <Windowsx.h>
+#include"../Input/Input.hyd"
+struct window {
+	HWND hwnd;
+    static int width;
+    static int height;
+	LRESULT (*EventFunc)(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) =[](HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) -> LRESULT {
+		switch (uMsg)
+		{
+		case WM_DESTROY:
+			PostQuitMessage(0); break;
+		case WM_KEYDOWN:
+			Input::Curentkeys[wParam] = true;
+			break;
+		case WM_KEYUP:
+			Input::Curentkeys[wParam] = false;
+			break;
+		case WM_MOUSEMOVE:
+			Input::CurrentmouseX = GET_X_LPARAM(lParam);
+			Input::CurrentmouseY = GET_Y_LPARAM(lParam);
+			break;
+		case WM_LBUTTONDOWN:
+			Input::CurentmouseButtons[0] = true;
+			break;
+		case WM_LBUTTONUP:
+			Input::CurentmouseButtons[0] = false;
+			break;
+		case WM_RBUTTONDOWN:
+			Input::CurentmouseButtons[1] = true;
+			break;
+		case WM_RBUTTONUP:
+			Input::CurentmouseButtons[1] = false;
+			break;
+		case WM_MBUTTONDOWN:
+			Input::CurentmouseButtons[2] = true;
+			break;
+		case WM_MBUTTONUP:
+			Input::CurentmouseButtons[2] = false;
+			break;
+		case WM_MOUSEWHEEL:
+			break;
+		}
+		return DefWindowProc(hwnd, uMsg, wParam, lParam);
+	};
+
+    window();
+    ~window();
+    inline HWND GetNativewindow() {
+        return hwnd;
+    }
+};
+

@@ -1,0 +1,39 @@
+#pragma once
+
+#include <cstddef>
+#include <utility>
+
+template<class T, std::size_t Capacity>
+struct Array
+{
+    T data[Capacity];
+    std::size_t count = 0;
+
+    bool Push(const T& value)
+    {
+        if (count >= Capacity)
+            return false;
+
+        data[count++] = value;
+        return true;
+    }
+
+    bool Push(T&& value)
+    {
+        if (count >= Capacity)
+            return false;
+
+        data[count++] = std::move(value);
+        return true;
+    }
+
+    T& operator[](std::size_t index)
+    {
+        return data[index];
+    }
+
+    std::size_t Size() const
+    {
+        return count;
+    }
+};

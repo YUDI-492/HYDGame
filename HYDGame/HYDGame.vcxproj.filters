@@ -21,13 +21,23 @@
     <ClCompile Include="src\Window\windows.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="src\Game.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Input\Input.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\Window\window.h">
+    <ClInclude Include="src\Window\window.hyd">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="src\Game.hyd" />
+    <None Include="src\HYD-formmat\example.hyd" />
+    <None Include="src\HYD-formmat\example.hydbin" />
+    <None Include="src\Datastruct\Array.hyd" />
+    <None Include="src\Input\Input.hyd" />
   </ItemGroup>
 </Project>

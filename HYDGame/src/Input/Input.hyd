@@ -1,0 +1,30 @@
+#pragma once
+#include"../Datastruct/Array.hyd"
+struct Input
+{
+	static Array<bool, 256> Curentkeys;
+	static Array<bool, 256> tempkeys;
+
+	static Array<bool, 3> CurentmouseButtons;
+	static Array<bool, 3> tempmouseButtons;
+
+
+	static int CurrentmouseX;
+	static int CurrentmouseY;
+	static int tempmouseX;
+	static int tempmouseY;
+
+	static bool IsKeyPressed(int keycode);
+	static bool IsKeyReleased(int keycode);
+	static bool IsKeyDown(int keycode);
+
+	static bool IsMouseButtonPressed(int button);
+	static bool IsMouseButtonReleased(int button);
+	static bool IsMouseButtonDown(int button);
+
+	static int GetMouseDeltaX();
+	static int GetMouseDeltaY();
+
+	static void Update();
+	static void Reset();
+};

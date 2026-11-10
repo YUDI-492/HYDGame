@@ -1,8 +1,15 @@
 #pragma once
+#include"Window/window.hyd"
 struct Game {
 	
-}
 
-bool GameInit(Game* game);
-void GameLoop(Game* game);
-bool GameShutdown(Game* game);
+	window *m_window;
+	bool is_running=true;
+
+
+	Game();
+	~Game();
+
+	void GameLoop();
+};
+
