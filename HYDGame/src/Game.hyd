@@ -1,5 +1,6 @@
 #pragma once
 #include"Window/window.hyd"
+#include"Allocater/HYDLineallocator.hyd"
 struct Game {
 	
 
@@ -7,9 +8,23 @@ struct Game {
 	bool is_running=true;
 
 
+
 	Game();
 	~Game();
 
 	void GameLoop();
+	void pollevents() {
+		MSG msg{};
+		while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+		{
+			if (msg.message == WM_QUIT)
+			{
+				is_running = false;
+				break;
+			}
+			TranslateMessage(&msg);
+			DispatchMessageW(&msg);
+		}
+	}
 };
 

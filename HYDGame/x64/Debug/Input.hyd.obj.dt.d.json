@@ -1,0 +1,31 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "c:\\users\\13026\\source\\repos\\hydgame\\hydgame\\src\\input\\input.hyd",
+        "ProvidedModule": "",
+        "Includes": [
+            "c:\\users\\13026\\source\\repos\\hydgame\\hydgame\\src\\datastruct\\array.hyd",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\cstddef",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\yvals_core.h",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\vcruntime.h",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\sal.h",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\concurrencysal.h",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\vadefs.h",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\xkeycheck.h",
+            "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\stddef.h",
+            "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\corecrt.h",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\xtr1common",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\utility",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_doom_core.hpp",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\initializer_list",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\type_traits",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\cstdint",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\stdint.h",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\compare",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\concepts",
+            "d:\\vs\\va product\\vc\\tools\\msvc\\14.51.36231\\include\\vcruntime_new.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}

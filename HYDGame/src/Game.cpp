@@ -1,41 +1,29 @@
 #include"Game.hyd"
-#include<stdio.h>
+#include "Render/D3D.hyd"
+#include "Time/Time.hyd"
+#include <cwchar>
 Game::Game() {
+	Time::Init();
 	m_window = new window();
+	D3D::Init();
 	is_running = true;
 }
 
 Game::~Game()
 {
-	
+	delete m_window;
 }
 
 void Game::GameLoop() {
-	while (is_running) {
-        MSG msg{};
-
-        while (is_running)
-        {
-            while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
-            {
-                if (msg.message == WM_QUIT)
-                {
-                    is_running = false;
-                    break;
-                }
-
-                TranslateMessage(&msg);
-                DispatchMessageW(&msg);
-            }
-
-			if (Input::CurrentmouseX != Input::tempmouseX || Input::CurrentmouseY != Input::tempmouseY) {
-				printf("Mouse moved to: %d, %d\n", Input::CurrentmouseX, Input::CurrentmouseY);
-                printf("Mouse delta: %d, %d\n", Input::GetMouseDeltaX(), Input::GetMouseDeltaY());
-			}
-
-            if (!is_running)
-                break;
-            Input::Update();
-        }
+	const HWND hwnd = m_window->GetNativewindow();
+	while  (is_running)
+	{
+		Time::Update();
+		Input::Update();
+		pollevents();
+		if (Input::IsKeyPressed(VK_ESCAPE))
+			is_running = false;
+		if (!is_running)
+			break;
 	}
 }

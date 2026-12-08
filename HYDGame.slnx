@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="HYDGame/HYDGame.vcxproj" />
+  <Project Path="HYDGame/HYDGame.vcxproj" Id="5822995e-0358-4f86-a767-6899f8aae534" />
 </Solution>

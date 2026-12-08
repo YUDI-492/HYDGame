@@ -27,17 +27,35 @@
     <ClCompile Include="src\Input\Input.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="src\Time\Time.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\HYD-formmat\HYDText_to_HYDbin.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Render\D3D.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Window\window.hyd">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="src\Allocater\HYDLineallocator.hyd">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="src\Game.hyd" />
-    <None Include="src\HYD-formmat\example.hyd" />
+    <None Include="src\HYD-formmat\example2.hyd" />
     <None Include="src\HYD-formmat\example.hydbin" />
     <None Include="src\Datastruct\Array.hyd" />
     <None Include="src\Input\Input.hyd" />
+    <None Include="src\core.hyd" />
+    <None Include="src\Time\Time.hyd" />
+    <None Include="src\HYD-formmat\Text_to_bin.hyd" />
+    <None Include="src\Math\Vec.hyd" />
+    <None Include="src\Render\D3D.hyd" />
+    <None Include="src\Render\DXGI\Factory.hyd" />
   </ItemGroup>
 </Project>

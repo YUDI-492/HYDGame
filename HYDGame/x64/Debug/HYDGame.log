@@ -1,1 +1,9 @@
-﻿  HYDGame.vcxproj -> C:\Users\13026\source\repos\HYDGame\x64\Debug\HYDGame.exe
+﻿  D3D.cpp
+C:\Users\13026\source\repos\HYDGame\HYDGame\src\Render\D3D.cpp(53,17): error C2374: “hr”: 重定义；多次初始化
+      C:\Users\13026\source\repos\HYDGame\HYDGame\src\Render\D3D.cpp(9,13):
+      参见“hr”的声明
+  
+C:\Users\13026\source\repos\HYDGame\HYDGame\src\Render\D3D.cpp(53,17): error C2086: “HRESULT hr”: 重定义
+      C:\Users\13026\source\repos\HYDGame\HYDGame\src\Render\D3D.cpp(9,13):
+      参见“hr”的声明
+  

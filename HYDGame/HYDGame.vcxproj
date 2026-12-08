@@ -140,19 +140,29 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\Game.cpp" />
+    <ClCompile Include="src\HYD-formmat\HYDText_to_HYDbin.cpp" />
     <ClCompile Include="src\Input\Input.cpp" />
     <ClCompile Include="src\Main.cpp" />
+    <ClCompile Include="src\Render\D3D.cpp" />
+    <ClCompile Include="src\Time\Time.cpp" />
     <ClCompile Include="src\Window\windows.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\Allocater\HYDLineallocator.hyd" />
     <ClInclude Include="src\Window\window.hyd" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="src\core.hyd" />
     <None Include="src\Datastruct\Array.hyd" />
     <None Include="src\Game.hyd" />
-    <None Include="src\HYD-formmat\example.hyd" />
+    <None Include="src\HYD-formmat\example2.hyd" />
     <None Include="src\HYD-formmat\example.hydbin" />
+    <None Include="src\HYD-formmat\Text_to_bin.hyd" />
     <None Include="src\Input\Input.hyd" />
+    <None Include="src\Math\Vec.hyd" />
+    <None Include="src\Render\D3D.hyd" />
+    <None Include="src\Render\DXGI\Factory.hyd" />
+    <None Include="src\Time\Time.hyd" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

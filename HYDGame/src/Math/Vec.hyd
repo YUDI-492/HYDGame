@@ -1,0 +1,200 @@
+#ifndef VEC_HYD
+#define VEC_HYD
+
+struct Vec3 final {
+	float x, y, z;
+	Vec3() {
+		x = 0.0f; y = 0.0f; z = 0.0f;
+	}
+	Vec3(float x) {
+		x = x; y = 0.0f; z = 0.0f;
+	}
+	Vec3(float x, float y) {
+		x = x; y =y; z = 0.0f;
+	}
+	Vec3(float x, float y,float z) {
+		x = x; y = y; z = z;
+	}
+	Vec3(const Vec3& c)
+	{
+		x = c.x; y = c.y; z = c.z;
+	}
+	Vec3(Vec3& c) {
+		x = c.x; y = c.y; z = c.z;
+	}
+	~Vec3() {
+
+	}
+	float operator*(Vec3 c)
+	{
+		return x * c.x + y * c.y + z * c.z;
+	}
+	float operator*(Vec3& c)
+	{
+		return x * c.x + y * c.y + z * c.z;
+	}
+	Vec3 operator*(float c)
+	{
+		return Vec3(c*x, c*y, c*z);
+	}
+	Vec3 operator*(float& c)
+	{
+		return Vec3(c * x, c * y, c * z);
+	}
+	Vec3 operator/(float c)
+	{
+		return Vec3( x/c,  y/c,  z/c);
+	}
+	Vec3 operator/(float& c)
+	{
+		return Vec3( x/c,  y/c,  z/c);
+	}
+	Vec3 operator+(Vec3 c)
+	{
+		return Vec3(x + c.x, y + c.y, z + c.z);
+	}
+	Vec3 operator+(Vec3& c)
+	{
+		return Vec3(x + c.x, y + c.y, z + c.z);
+	}
+	Vec3 operator-(Vec3 c)
+	{
+		return Vec3(x - c.x, y - c.y, z - c.z);
+	}
+	Vec3 operator-(Vec3& c)
+	{
+		return Vec3(x - c.x, y - c.y, z - c.z);
+	}
+	Vec3  operator=(Vec3 c)
+	{
+		x = c.x; y = c.y; z = c.z;
+	}
+	Vec3  operator=(Vec3& c)
+	{
+		x = c.x; y = c.y; z = c.z;
+	}
+	bool  operator==(Vec3 c)
+	{
+		return x == c.x && y == c.y && z == c.z;
+	}
+	bool  operator==(Vec3& c)
+	{
+		return x == c.x && y == c.y && z == c.z;
+	}
+};
+struct Vec4 final {
+	float x, y, z, w;
+	Vec4() {
+		x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f;
+	}
+	Vec4(float x) {
+		x = x; y = 0.0f; z = 0.0f; w = 0.0f;
+	}
+	Vec4(float x, float y) {
+		x = x; y = y; z = 0.0f; w = 0.0f;
+	}
+	Vec4(float x, float y, float z) {
+		x = x; y = y; z = z; w = 0;
+	}
+	Vec4(float x, float y, float z,float w)
+	{
+		x = x; y = y; z = z; w = w;
+	}
+	Vec4(const Vec4& c)
+	{
+		x = c.x; y = c.y; z = c.z; w = c.w;
+	}
+	Vec4(Vec4& c) {
+		x = c.x; y = c.y; z = c.z; w = c.w;
+	}
+	~Vec4() {
+
+	}
+	float operator*(Vec4 c)
+	{
+		return x * c.x + y * c.y + z * c.z+w*c.w;
+	}
+	float operator*(Vec4& c)
+	{
+		return x * c.x + y * c.y + z * c.z + w * c.w;
+	}
+	Vec4 operator*(float c)
+	{
+		return Vec4(c * x, c * y, c * z,c*w);
+	}
+	Vec4 operator*(float& c)
+	{
+		return Vec4(c * x, c * y, c * z, c * w);
+	}
+	Vec4 operator/(float c)
+	{
+		return Vec4(x / c, y / c, z / c,w/c);
+	}
+	Vec4 operator/(float& c)
+	{
+		return Vec4(x / c, y / c, z / c, w / c);
+	}
+	Vec4 operator+(Vec4 c)
+	{
+		return Vec4(x + c.x, y + c.y, z + c.z,w+c.w);
+	}
+	Vec4 operator+(Vec4& c)
+	{
+		return Vec4(x + c.x, y + c.y, z + c.z, w + c.w);
+	}
+	Vec4 operator-(Vec4 c)
+	{
+		return Vec4(x - c.x, y - c.y, z - c.z,w-c.w);
+	}
+	Vec4 operator-(Vec4& c)
+	{
+		return Vec4(x - c.x, y - c.y, z - c.z, w - c.w);
+	}
+	Vec4  operator=(Vec4 c)
+	{
+		x = c.x; y = c.y; z = c.z,w=c.w;
+	}
+	Vec4  operator=(Vec4& c)
+	{
+		x = c.x; y = c.y; z = c.z, w = c.w;
+	}
+	bool  operator==(Vec4 c)
+	{
+		return x == c.x && y == c.y && z == c.z&&w==c.w;
+	}
+	bool  operator==(Vec4& c)
+	{
+		return x == c.x && y == c.y && z == c.z && w == c.w;
+	}
+};
+struct Mat4x4 {
+	float Mat[16];
+	Mat4x4() {
+		for (int i = 0; i < 16; i++) {
+			Mat[i] = 0.0f;
+		}
+	}
+	Mat4x4 operator*(Mat4x4 c) {
+		Mat4x4 r;
+		for (int i = 0; i < 4; i++) {
+			for (int j = 0; j < 4; j++) {
+				r.Mat[i * 4 + j] = Mat[i * 4 + 0] * c.Mat[0 * 4 + j] +
+					Mat[i * 4 + 1] * c.Mat[1 * 4 + j] +
+					Mat[i * 4 + 2] * c.Mat[2 * 4 + j] +
+					Mat[i * 4 + 3] * c.Mat[3 * 4 + j];
+			}
+		}
+		return r;
+	}
+	Mat4x4 operator*(float c) {
+		Mat4x4 r;
+		for (int i = 0; i < 16; i++) {
+			r.Mat[i] = Mat[i] * c;
+		}
+		return r;
+	}
+
+};
+
+
+#endif

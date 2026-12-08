@@ -1,0 +1,9 @@
+#pragma once
+#include<filesystem>
+struct converter {
+
+	static bool write(std::filesystem::path in, std::filesystem::path out);
+
+	converter() {};
+	~converter() {};
+};

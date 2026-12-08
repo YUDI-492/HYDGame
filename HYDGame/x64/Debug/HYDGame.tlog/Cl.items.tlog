@@ -1,4 +1,7 @@
 C:\Users\13026\source\repos\HYDGame\HYDGame\src\Game.cpp;C:\Users\13026\source\repos\HYDGame\HYDGame\x64\Debug\Game.obj
+C:\Users\13026\source\repos\HYDGame\HYDGame\src\HYD-formmat\HYDText_to_HYDbin.cpp;C:\Users\13026\source\repos\HYDGame\HYDGame\x64\Debug\HYDText_to_HYDbin.obj
 C:\Users\13026\source\repos\HYDGame\HYDGame\src\Input\Input.cpp;C:\Users\13026\source\repos\HYDGame\HYDGame\x64\Debug\Input.obj
 C:\Users\13026\source\repos\HYDGame\HYDGame\src\Main.cpp;C:\Users\13026\source\repos\HYDGame\HYDGame\x64\Debug\Main.obj
+C:\Users\13026\source\repos\HYDGame\HYDGame\src\Render\D3D.cpp;C:\Users\13026\source\repos\HYDGame\HYDGame\x64\Debug\D3D.obj
+C:\Users\13026\source\repos\HYDGame\HYDGame\src\Time\Time.cpp;C:\Users\13026\source\repos\HYDGame\HYDGame\x64\Debug\Time.obj
 C:\Users\13026\source\repos\HYDGame\HYDGame\src\Window\windows.cpp;C:\Users\13026\source\repos\HYDGame\HYDGame\x64\Debug\windows.obj

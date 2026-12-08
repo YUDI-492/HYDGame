@@ -1,0 +1,62 @@
+#ifndef hydhydhyd
+#define hydhydhyd
+#include <Windows.h>
+#include<assert.h>
+#include<cstdint>
+template <size_t hyd>
+struct HYDLineallocator {
+	void* memory;
+	size_t offset;
+	HYDLineallocator() : memory(nullptr), offset(0) {
+		memory = HeapAlloc(GetProcessHeap(), 0, hyd);
+		assert(memory != nullptr);
+		offset = 0;
+	}
+	~HYDLineallocator() {
+		if (memory)
+		{
+			HeapFree(GetProcessHeap(), 0, memory);
+		}
+	}
+	void* allocate(size_t size) {
+		assert(offset + size <= hyd);
+		void* ptr = (uint8_t*)memory + offset;
+		offset += size;
+		return ptr;
+	}
+};
+template <size_t hyd>
+struct ListAllocator {
+	struct freenode {
+		freenode* next;
+		size_t size;
+	};
+	void* memory;
+	freenode* head;
+	ListAllocator() {
+		memory = HeapAlloc(GetProcessHeap(), 0, hyd);
+		assert(memory != nullptr);
+		head = (freenode*)memory;
+		head->next = nullptr;
+		head->size = hyd;
+	}
+	~ListAllocator()
+	{
+		if (memory)
+		{
+			HeapFree(GetProcessHeap(), 0, memory);
+		}
+	}
+	void* allocate(size_t size) {
+		auto node = head+=size;
+		node->size = size;
+		head->next = node;
+		head->size -= (size + 16);
+		return node;
+	}
+	void free(void* ptr) {
+
+	}
+};
+
+#endif

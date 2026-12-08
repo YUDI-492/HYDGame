@@ -1,0 +1,51 @@
+#ifndef D3D_HYD
+#define D3D_HYD
+#include <Windows.h>
+#include <d3d12.h>
+#include <dxgi1_6.h>
+#define BUFFER_COUNT 2
+#pragma comment(lib, "d3d12.lib")
+#pragma comment(lib, "dxgi.lib")
+struct D3D {
+	static bool Init();
+	static void Shutdown();
+
+	static void BeginFrament();
+	static void EndFrament();
+
+	
+	struct Commandecontext {
+		ID3D12CommandAllocator* commandAllocator;
+		ID3D12GraphicsCommandList* commandList;
+		Commandecontext() {
+			commandAllocator = nullptr;
+			commandList = nullptr;
+		}
+		Commandecontext(ID3D12CommandAllocator* commandAllocator,
+		ID3D12GraphicsCommandList* commandList)
+		{
+			this->commandAllocator = commandAllocator;
+			this->commandList = commandList;
+		}
+		~Commandecontext() {
+			if (commandAllocator)
+				commandAllocator->Release();
+			if(commandList)
+				commandList->Release();
+		}
+	};
+
+	static IDXGIAdapter1* adapter;
+	static ID3D12Device* device;
+	static ID3D12CommandQueue* commandQueue;
+	static IDXGISwapChain3* swapChain;
+	static ID3D12DescriptorHeap* rtvHeap;
+	static ID3D12Resource* backBuffers[BUFFER_COUNT];
+	static UINT descriptorSize;
+	static Commandecontext *commandContext;
+	static ID3D12Fence* fence ;
+	static UINT64 fenceValue ;
+	static HANDLE fenceEvent ;
+
+};
+#endif

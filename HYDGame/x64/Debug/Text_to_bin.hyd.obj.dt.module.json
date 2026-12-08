@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\Text_to_bin.obj",
+            "outputs": [
+                "x64\\Debug\\Text_to_bin.hyd.obj.dt.module.json",
+                "x64\\Debug\\Text_to_bin.hyd.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

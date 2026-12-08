@@ -1,0 +1,45 @@
+#pragma once
+#include <Windows.h>
+#include <cstdint>
+struct Time {
+    inline static LARGE_INTEGER HYDTime{};
+    inline static LARGE_INTEGER previousTime{};
+	inline static int64_t totalTime=0;
+    inline static double deltaTime = 0.0;
+
+    static bool Init() {
+        if (!QueryPerformanceFrequency(&HYDTime))
+            return false;
+
+        if (!QueryPerformanceCounter(&previousTime))
+            return false;
+		totalTime = previousTime.QuadPart;
+
+        return true;
+    }
+
+
+
+    static bool Update() {
+        LARGE_INTEGER currentTime{};
+
+        if (!QueryPerformanceCounter(&currentTime))
+            return false;
+
+        deltaTime =
+            static_cast<double>(
+                currentTime.QuadPart - previousTime.QuadPart
+                ) / HYDTime.QuadPart;
+
+        previousTime = currentTime;
+
+        return true;
+    }
+
+    static double GetDeltaTime() {
+        return deltaTime;
+    }
+    static double GetTotalTime() {
+		return static_cast<double>(previousTime.QuadPart - totalTime) / HYDTime.QuadPart;
+    }
+};

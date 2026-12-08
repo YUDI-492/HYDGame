@@ -1,0 +1,10 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\Classes\.hydbin]
+@="HYD.BinaryFile"
+
+[HKEY_CURRENT_USER\Software\Classes\HYD.BinaryFile]
+@="HYD Binary File"
+
+[HKEY_CURRENT_USER\Software\Classes\HYD.BinaryFile\DefaultIcon]
+@="C:\\Users\\13026\\source\\repos\\HYDGame\\HYDGame\\src\\HYD.ico"

@@ -1,0 +1,14 @@
+HYD Version 0.1
+	HYD:Window
+		Name : Game Window
+		Height : 600
+		Width : 800
+	HYD : Scene
+		HYD : Entity:
+			name:Player
+				Position : 0, 0
+				Size : 50, 50
+				Color : 255, 0, 0
+		WY : Entity
+	WY : Scene
+WY : Window

@@ -1,14 +1,19 @@
 #pragma once
 #include<Windows.h>
 #include <Windowsx.h>
+#include<stdio.h>
 #include"../Input/Input.hyd"
 struct window {
 	HWND hwnd;
     static int width;
     static int height;
-	LRESULT (*EventFunc)(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) =[](HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) -> LRESULT {
+	static window* instance;
+	static LRESULT CALLBACK EventFunc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 		switch (uMsg)
 		{
+		case WM_CLOSE:
+			PostQuitMessage(0);
+			return 0;
 		case WM_DESTROY:
 			PostQuitMessage(0); break;
 		case WM_KEYDOWN:
@@ -41,12 +46,18 @@ struct window {
 			break;
 		case WM_MOUSEWHEEL:
 			break;
+		case WM_SIZE:
+			width = LOWORD(lParam);
+			height = HIWORD(lParam);
+			break;
 		}
 		return DefWindowProc(hwnd, uMsg, wParam, lParam);
-	};
+	}
 
     window();
     ~window();
+
+
     inline HWND GetNativewindow() {
         return hwnd;
     }
